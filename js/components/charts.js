@@ -12,7 +12,7 @@ export function ring(value, max, label) {
   const svg = s('svg', { viewBox: '0 0 128 128', width: 128, height: 128, role: 'img', 'aria-label': label });
   svg.append(
     s('circle', { cx: 64, cy: 64, r, fill: 'none', stroke: 'var(--rail)', 'stroke-width': 10 }),
-    s('circle', { cx: 64, cy: 64, r, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': `${c * p} ${c}`, transform: 'rotate(-90 64 64)' }),
+    s('circle', { cx: 64, cy: 64, r, fill: 'none', stroke: 'var(--chart)', 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': `${c * p} ${c}`, transform: 'rotate(-90 64 64)' }),
     s('text', { x: 64, y: 62, 'text-anchor': 'middle', class: 'chart__big' }, String(value)),
     s('text', { x: 64, y: 84, 'text-anchor': 'middle', class: 'chart__small' }, `de ${max}`));
   return svg;
@@ -26,7 +26,7 @@ export function bars(values, labels, { unit = '', label = '' } = {}) {
     const bh = Math.max(v ? 3 : 0, (v / max) * (H - 18));
     const g = s('g');
     g.append(s('title', {}, `${labels[i]}: ${v} ${unit}`.trim()),
-      s('rect', { x: i * bw + 4, y: H - bh, width: bw - 8, height: bh, rx: 4, fill: v ? 'var(--accent)' : 'none' }),
+      s('rect', { x: i * bw + 4, y: H - bh, width: bw - 8, height: bh, rx: 4, fill: v ? 'var(--chart)' : 'none' }),
       s('rect', { x: i * bw + 4, y: H - 2, width: bw - 8, height: 2, rx: 1, fill: 'var(--line)' }));
     if (v) g.append(s('text', { x: i * bw + bw / 2, y: H - bh - 5, 'text-anchor': 'middle' }, String(v)));
     g.append(s('text', { x: i * bw + bw / 2, y: H + 14, 'text-anchor': 'middle' }, labels[i]));

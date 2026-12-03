@@ -1,79 +1,91 @@
-/* Readly — tokens. Fuente: Muelle.md ("Dock — sunlit cream paper, cobalt pulse"), adaptado a móvil.
-   Un solo color de acción (cobalto). El violeta es solo decorativo (números, portadas). */
+/* Readly — tokens. Fuente: Dub.md ("frosted link dashboard on rice paper"), adaptado a móvil.
+   Lienzo blanco, bordes de 1px en vez de sombras, acción en negro, azul eléctrico solo para resaltar datos.
+   Naranja, verde y violeta son acentos de una sola pieza (insignias, portadas), nunca superficies grandes. */
 :root {
   /* Primitivos */
-  --canvas-cream: #faf9f7;
-  --surface-ivory: #fbfaf7;
-  --pure-white: #ffffff;
-  --lavender-mist: #f4f0ff;
-  --powder-blue: #d6e4f1;
-  --sky-wash: #d5ecff;
-  --ink-charcoal: #121722;
-  --slate-gray: #777c86;
-  --steel-gray: #a5a5a5;
-  --hairline: #efefef;
-  --electric-cobalt: #0068f9;
-  --deep-cobalt: #024bb1;
-  --cerulean: #0074dd;
-  --vivid-violet: #6736eb;
-  --forest: #046645;
+  --canvas-white: #ffffff;
+  --paper-mist: #f5f5f5;
+  --paper-soft: #fafafa;
+  --ash: #e5e5e5;
+  --smoke: #d4d4d4;
+  --midnight-ink: #0a0a0a;
+  --charcoal: #171717;
+  --graphite: #262626;
+  --slate: #404040;
+  --steel: #525252;
+  --fog: #737373;
+  --silver: #a3a3a3;
+  --electric-blue: #2563eb;
+  --deep-sapphire: #1e40af;
+  --blue-wash: #dbeaff;
+  --soft-mint: #dcfce7;
+  --vivid-green: #15803d;     /* #16a34a oscurecido: 4.6:1 sobre menta */
+  --peach-wash: #ffedd5;
+  --tangerine: #c2410c;       /* #ea580c oscurecido: 4.9:1 sobre durazno */
+  --violet-wash: #ede9fe;
+  --lavender: #6d28d9;
 
   /* Semánticos (tema claro) */
-  --bg: var(--canvas-cream);
-  --chrome: var(--pure-white);            /* barra superior, navegación, campos */
-  --surface-1: var(--pure-white);         /* tarjetas */
-  --surface-2: var(--lavender-mist);      /* acento decorativo frío */
-  --surface-3: #eaf2fe;                   /* tinte cobalto muy suave */
-  --surface-4: var(--surface-ivory);
-  --text: var(--ink-charcoal);
-  --text-2: #646a75;                      /* Slate oscurecido: 5.4:1 sobre crema */
-  --text-3: var(--steel-gray);
-  --line: var(--hairline);
-  --line-blue: var(--powder-blue);
-  --rail: #eceae6;
-  --accent: var(--electric-cobalt);
-  --on-accent: var(--pure-white);
-  --accent-hover: var(--deep-cobalt);
-  --link: var(--cerulean);
-  --deco: var(--vivid-violet);
-  --ok: var(--forest);
+  --bg: var(--canvas-white);
+  --chrome: var(--canvas-white);          /* barra superior, navegación, campos */
+  --surface-1: var(--canvas-white);       /* tarjetas: blanco sobre blanco, separadas por el borde */
+  --surface-2: var(--paper-mist);         /* panel secundario */
+  --surface-3: var(--blue-wash);          /* tinte azul suave (barras de datos) */
+  --surface-4: var(--paper-soft);
+  --text: var(--charcoal);
+  --text-2: var(--steel);
+  --text-3: var(--silver);
+  --line: var(--ash);
+  --line-blue: var(--smoke);              /* borde reforzado (hover) */
+  --rail: var(--paper-mist);
+  --accent: var(--midnight-ink);          /* acción principal: relleno negro */
+  --on-accent: var(--canvas-white);
+  --accent-hover: var(--slate);
+  --chart: var(--electric-blue);          /* métricas y gráficas: el único momento de color */
+  --link: var(--electric-blue);
+  --deco: var(--lavender);
+  --ok: var(--vivid-green);
   --danger: #b42318;
-  --focus: var(--electric-cobalt);
-  --scrim: rgb(18 23 34 / .4);
+  --focus: var(--electric-blue);
+  --scrim: rgb(10 10 10 / .4);
+  --dots: rgb(0 0 0 / .06);               /* trama de puntos del fondo */
 
-  /* Estado → superficie y tinta */
-  --st-leyendo: #e5efff;      --st-leyendo-ink: var(--deep-cobalt);
-  --st-por_leer: var(--lavender-mist); --st-por_leer-ink: #4b24b8;
-  --st-leido: #e4f1ea;        --st-leido-ink: var(--forest);
-  --st-abandonado: #f0efed;   --st-abandonado-ink: #5b606a;
+  /* Estado → superficie y tinta (un acento por insignia) */
+  --st-leyendo: var(--blue-wash);     --st-leyendo-ink: var(--deep-sapphire);
+  --st-por_leer: var(--peach-wash);   --st-por_leer-ink: var(--tangerine);
+  --st-leido: var(--soft-mint);       --st-leido-ink: var(--vivid-green);
+  --st-abandonado: var(--paper-mist); --st-abandonado-ink: var(--steel);
 
-  /* Degradado del destacado (hero): crema → cielo → lavanda */
-  --hero-grad: linear-gradient(160deg, var(--pure-white) 0%, var(--sky-wash) 62%, var(--lavender-mist) 100%);
+  /* Destacado: sin degradado, plano y con borde */
+  --hero-grad: var(--canvas-white);
 
-  /* Tipografía: Roobert → Inter (sustituto abierto indicado en la guía) */
+  /* Tipografía: Satoshi → Inter 500 en titulares; Inter para todo lo demás */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-features: "ss01" on, "cv11" on, "kern" on;
+  --font-features: "cv11" on, "kern" on;
   --fs-caption: 0.8125rem;   /* 13 */
   --fs-body: 1rem;           /* 16 */
   --fs-sub: 1.125rem;        /* 18 */
   --fs-h3: 1.25rem;          /* 20 */
   --fs-h2: 1.5rem;           /* 24 */
-  --fs-h1: clamp(2rem, 1.4rem + 2.4vw, 3rem); /* 32 → 48 */
-  --fs-display: clamp(2.5rem, 1.8rem + 3vw, 3.5625rem); /* 40 → 57 */
+  --fs-h1: clamp(2.25rem, 1.8rem + 1.8vw, 3rem); /* 36 → 48 */
+  --fs-display: clamp(2.25rem, 1.8rem + 1.8vw, 3rem); /* 36 → 48 */
 
-  /* Espacio (base 8) y forma */
+  /* Espacio (base 4) y forma: 9999 insignias, 16 tarjetas grandes, 12 tarjetas, 8 botones, 6 campos */
   --s-4: 4px; --s-7: 6px; --s-9: 8px; --s-11: 12px; --s-14: 16px; --s-18: 16px;
   --s-21: 24px; --s-28: 32px; --s-35: 40px; --s-42: 48px; --s-56: 64px;
-  --radius: 16px;          /* tarjetas, imágenes */
-  --radius-sm: 8px;        /* insignias, portadas pequeñas */
-  --radius-btn: 48px;      /* botones y navegación: cápsula */
-  --radius-pill: 100px;
+  --radius: 12px;          /* tarjetas */
+  --radius-lg: 16px;       /* tarjetas destacadas, hojas */
+  --radius-sm: 6px;        /* portadas pequeñas */
+  --radius-btn: 8px;       /* botones y navegación */
+  --radius-input: 6px;     /* campos */
+  --radius-pill: 9999px;   /* insignias, chips */
   --tap: 44px;
 
-  /* Elevación: casi invisible */
-  --shadow-subtle: rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.04) 0px -1px 1px 0px inset, rgba(0, 0, 0, 0.14) 0px 0px 0px 0.5px inset;
-  --shadow-lg: rgba(0, 0, 0, 0.04) 0px 20px 20px -8px;
-  --shadow-fab: rgba(2, 75, 177, 0.18) 0px 8px 20px -6px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px;
+  /* Elevación: bordes primero; sombra solo donde algo debe flotar */
+  --shadow-subtle: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  --shadow-ring: rgba(0, 0, 0, 0.06) 0px 0px 0px 4px;
+  --shadow-lg: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px;
+  --shadow-fab: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px;
 
   /* Layout */
   --nav-h: 68px;
@@ -87,66 +99,76 @@
   color-scheme: light;
 }
 
-/* Tema oscuro: tinta azulada; las capas suben en luminosidad. El cobalto sigue siendo la acción. */
+/* Tema oscuro: tinta neutra; la acción se invierte (blanco sobre negro). Bloque repetido abajo para "auto". */
 :root[data-theme="dark"] {
-  --bg: #0e121b;
-  --chrome: #141925;
-  --surface-1: #171d2a;
-  --surface-2: #1f1a33;
-  --surface-3: #132238;
-  --surface-4: #1b2130;
-  --text: #f3f2ef;
-  --text-2: #a9aeb8;
-  --text-3: #7d828c;
-  --line: #262c3a;
-  --line-blue: #2a3a52;
-  --rail: #262c3a;
-  --accent: var(--electric-cobalt);
-  --accent-hover: #2f86ff;
-  --link: #6aa8ff;
-  --deco: #a98bff;
-  --ok: #4fc08d;
+  --bg: #0a0a0a;
+  --chrome: #0a0a0a;
+  --surface-1: #111111;
+  --surface-2: #171717;
+  --surface-3: #172554;
+  --surface-4: #141414;
+  --text: #fafafa;
+  --text-2: #a3a3a3;
+  --text-3: #737373;
+  --line: #262626;
+  --line-blue: #404040;
+  --rail: #262626;
+  --accent: #fafafa;
+  --on-accent: #0a0a0a;
+  --accent-hover: #d4d4d4;
+  --chart: #60a5fa;
+  --link: #60a5fa;
+  --deco: #a78bfa;
+  --ok: #4ade80;
   --danger: #ff8b7e;
-  --focus: #6aa8ff;
+  --focus: #60a5fa;
   --scrim: rgb(0 0 0 / .6);
-  --st-leyendo: #13284a;      --st-leyendo-ink: #8fbcff;
-  --st-por_leer: #241c40;     --st-por_leer-ink: #c3b0ff;
-  --st-leido: #11301f;        --st-leido-ink: #7fd8a8;
-  --st-abandonado: #232834;   --st-abandonado-ink: #b4b8c1;
-  --hero-grad: linear-gradient(160deg, #171d2a 0%, #13284a 62%, #241c40 100%);
-  --shadow-subtle: rgba(0, 0, 0, 0.4) 0px 1px 1px 0px, rgba(255, 255, 255, 0.04) 0px 0px 0px 0.5px inset;
-  --shadow-lg: rgba(0, 0, 0, 0.35) 0px 20px 20px -8px;
+  --dots: rgb(255 255 255 / .05);
+  --st-leyendo: #172554;      --st-leyendo-ink: #93c5fd;
+  --st-por_leer: #431407;     --st-por_leer-ink: #fdba74;
+  --st-leido: #052e16;        --st-leido-ink: #86efac;
+  --st-abandonado: #1f1f1f;   --st-abandonado-ink: #a3a3a3;
+  --hero-grad: #111111;
+  --shadow-subtle: none;
+  --shadow-ring: rgba(255, 255, 255, 0.05) 0px 0px 0px 4px;
+  --shadow-lg: rgba(0, 0, 0, 0.5) 0px 10px 15px -3px;
+  --shadow-fab: rgba(0, 0, 0, 0.5) 0px 4px 6px -1px;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
-    --bg: #0e121b;
-    --chrome: #141925;
-    --surface-1: #171d2a;
-    --surface-2: #1f1a33;
-    --surface-3: #132238;
-    --surface-4: #1b2130;
-    --text: #f3f2ef;
-    --text-2: #a9aeb8;
-    --text-3: #7d828c;
-    --line: #262c3a;
-    --line-blue: #2a3a52;
-    --rail: #262c3a;
-    --accent: var(--electric-cobalt);
-    --accent-hover: #2f86ff;
-    --link: #6aa8ff;
-    --deco: #a98bff;
-    --ok: #4fc08d;
+    --bg: #0a0a0a;
+    --chrome: #0a0a0a;
+    --surface-1: #111111;
+    --surface-2: #171717;
+    --surface-3: #172554;
+    --surface-4: #141414;
+    --text: #fafafa;
+    --text-2: #a3a3a3;
+    --text-3: #737373;
+    --line: #262626;
+    --line-blue: #404040;
+    --rail: #262626;
+    --accent: #fafafa;
+    --on-accent: #0a0a0a;
+    --accent-hover: #d4d4d4;
+    --chart: #60a5fa;
+    --link: #60a5fa;
+    --deco: #a78bfa;
+    --ok: #4ade80;
     --danger: #ff8b7e;
-    --focus: #6aa8ff;
+    --focus: #60a5fa;
     --scrim: rgb(0 0 0 / .6);
-    --st-leyendo: #13284a;      --st-leyendo-ink: #8fbcff;
-    --st-por_leer: #241c40;     --st-por_leer-ink: #c3b0ff;
-    --st-leido: #11301f;        --st-leido-ink: #7fd8a8;
-    --st-abandonado: #232834;   --st-abandonado-ink: #b4b8c1;
-    --hero-grad: linear-gradient(160deg, #171d2a 0%, #13284a 62%, #241c40 100%);
-    --shadow-subtle: rgba(0, 0, 0, 0.4) 0px 1px 1px 0px, rgba(255, 255, 255, 0.04) 0px 0px 0px 0.5px inset;
-    --shadow-lg: rgba(0, 0, 0, 0.35) 0px 20px 20px -8px;
+    --dots: rgb(255 255 255 / .05);
+    --st-leyendo: #172554;      --st-leyendo-ink: #93c5fd;
+    --st-por_leer: #431407;     --st-por_leer-ink: #fdba74;
+    --st-leido: #052e16;        --st-leido-ink: #86efac;
+    --st-abandonado: #1f1f1f;   --st-abandonado-ink: #a3a3a3;
+    --hero-grad: #111111;
+    --shadow-subtle: none;
+    --shadow-ring: rgba(255, 255, 255, 0.05) 0px 0px 0px 4px;
+    --shadow-lg: rgba(0, 0, 0, 0.5) 0px 10px 15px -3px;
+    --shadow-fab: rgba(0, 0, 0, 0.5) 0px 4px 6px -1px;
     color-scheme: dark;
   }
 }
